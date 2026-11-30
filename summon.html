@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>魔法陣召喚 · 命運水晶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/summon.css">
+</head>
+<body>
+  <header id="topbar"></header>
+  <main class="wrap">
+    <div class="play-head">
+      <h1 class="page-title">魔法陣召喚</h1>
+      <p class="summary"><span id="summary"></span><a href="index.html#setup">調整設定</a></p>
+    </div>
+
+    <div id="queue" class="queue"></div>
+
+    <section class="stage summon-stage" id="stage">
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="circle" id="circle">
+        <svg id="sigil" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <div class="orbit" id="orbit"></div>
+        <div class="core" id="core"><div class="core-name" id="coreName">召喚之陣</div></div>
+        <div class="shock" id="shock"></div>
+      </div>
+      <div class="flash" id="flash"></div>
+    </section>
+    <div id="banner" class="reveal-banner" aria-live="polite"><span class="who">按「開始召喚」啟動魔法陣</span></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-magic" id="btnStart">開始召喚</button>
+      <button type="button" class="btn btn-soft" id="btnAuto">自動召喚</button>
+      <button type="button" class="btn btn-soft" id="btnReroll">重新抽籤</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="btn btn-ghost" id="btnCopy">複製結果</button>
+      <a class="btn btn-ghost" href="index.html#setup">返回玩家設定</a>
+      <a class="btn btn-ghost" href="index.html">返回首頁</a>
+    </div>
+
+    <section id="result" class="panel result-panel" hidden></section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/summon.js"></script>
+</body>
+</html>
