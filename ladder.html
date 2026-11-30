@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿彌陀籤 · 命運水晶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ladder.css">
+</head>
+<body>
+  <header id="topbar"></header>
+  <main class="wrap">
+    <div class="play-head">
+      <h1 class="page-title">阿彌陀籤</h1>
+      <p class="summary"><span id="summary"></span><a href="index.html#setup">調整設定</a></p>
+    </div>
+
+    <section class="panel pick-panel" aria-label="選擇路線">
+      <div class="pick-head">
+        <strong id="pickTitle">① 先點選玩家，再點上方的起點選擇路線</strong>
+        <div class="toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRandomPick">隨機分配剩餘路線</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnClearPick">清除選擇</button>
+        </div>
+      </div>
+      <div id="pickPlayers" class="pick-players"></div>
+    </section>
+
+    <section class="ladder-board" id="ladderBoard" aria-label="鬼腳圖">
+      <div class="ladder-tops" id="tops"></div>
+      <div class="ladder-field" id="field">
+        <svg id="ladderSvg" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="ladder-ends" id="ends"></div>
+    </section>
+
+    <div id="banner" class="reveal-banner" aria-live="polite"><span class="who">所有玩家選好路線後，按「依序揭曉」或「同時揭曉」</span></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-magic" id="btnSeq">開始（依序揭曉）</button>
+      <button type="button" class="btn btn-soft" id="btnAll">同時揭曉</button>
+      <button type="button" class="btn btn-soft" id="btnNewLadder">重新產生梯子</button>
+      <button type="button" class="btn btn-soft" id="btnReroll">重新抽籤</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="btn btn-ghost" id="btnCopy">複製結果</button>
+      <a class="btn btn-ghost" href="index.html#setup">返回玩家設定</a>
+      <a class="btn btn-ghost" href="index.html">返回首頁</a>
+    </div>
+
+    <section id="result" class="panel result-panel" hidden></section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/amida.js"></script>
+  <script src="js/ladder.js"></script>
+</body>
+</html>
