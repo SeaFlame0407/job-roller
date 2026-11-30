@@ -1,0 +1,50 @@
+.deck {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 160px)); justify-content: center;
+  gap: clamp(10px, 2vw, 18px); margin: 12px auto; perspective: 1200px; min-height: 240px;
+}
+@media (max-width: 640px) { .deck { grid-template-columns: repeat(2, minmax(0, 150px)); } }
+.fcard { aspect-ratio: 5 / 7.2; position: relative; cursor: pointer; outline: none; }
+.fcard.dealing { animation: deal .4s ease-out backwards; }
+@keyframes deal { from { transform: translateY(24px) scale(.94); opacity: 0; } }
+.fcard.idle { cursor: default; }
+.fcard:not(.flipped):not(.idle):hover .card-inner { transform: translateY(-4px); }
+.fcard:focus-visible .card-inner { box-shadow: 0 0 0 3px var(--sage); border-radius: 16px; }
+.card-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4, .2, .2, 1); }
+.fcard.flipped .card-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+/* 背面：奶茶色細框 + 小水晶徽章 */
+.face.back {
+  background:
+    radial-gradient(circle, var(--dot-pattern) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    var(--card-warm);
+}
+.face.back::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--milktea); border-radius: 11px; opacity: .55; }
+.face.back .sigil { width: 44%; aspect-ratio: 1; border-radius: 50%; background: var(--milktea-soft); display: grid; place-items: center; margin-bottom: 18%; }
+.face.back .sigil::after { content: ''; width: 34%; height: 48%; background: var(--milktea); clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%); }
+.face.back .bname { position: absolute; bottom: 15%; left: 12px; right: 12px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.face.back .hint { position: absolute; bottom: 8%; left: 0; right: 0; font-size: 11px; color: var(--muted); }
+/* 正面：上方定位色帶 */
+.face.front { transform: rotateY(180deg); gap: 4px; justify-content: flex-start; padding-top: 0; }
+.face.front::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 46%; background: var(--rs); }
+.face.front > * { position: relative; }
+.face.front .slot { margin-top: 10%; font-size: 12px; font-weight: 800; color: var(--text-2); letter-spacing: .05em; }
+.face.front .role-wm { display: none; }
+.face.front .big { width: 40%; height: auto; border-radius: 12px; margin: 7% 0 5%; box-shadow: 0 4px 10px rgba(var(--ink), .15); }
+.fcard.flipped .face.front .big { animation: iconIn .45s .2s ease-out backwards; }
+@keyframes iconIn { from { transform: scale(.7); opacity: 0; } }
+.face.front .jname { font-size: clamp(15px, 2.2vw, 18px); font-weight: 800; color: var(--text); }
+.face.front .jen { display: none; }   /* 空間有限：只保留中文職業名 */
+.face.front .role-tag { margin-top: 2px; }
+.face.front .pname { margin-top: auto; margin-bottom: 8%; max-width: 100%; font-size: 13px; font-weight: 700; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcard .burst { display: none; }
+@media (max-width: 640px) {
+  .fcard { aspect-ratio: 5 / 7.2; }
+  .face.front .jen { display: none; }
+  .face.front .slot { margin-top: 9%; }
+  .face.front .big { width: 36%; margin: 6% 0 5%; }
+  .face.front .pname { margin-bottom: 7%; font-size: 12px; }
+}
