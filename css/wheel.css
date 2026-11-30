@@ -1,0 +1,9 @@
+.wheel-wrap { position: relative; width: min(84vw, 420px); aspect-ratio: 1; margin: 18px auto 0; }
+#wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 18px rgba(var(--ink), .12)); }
+.wheel-pointer {
+  position: absolute; left: 50%; top: -6px; z-index: 3; transform: translateX(-50%);
+  width: 26px; height: 32px; background: var(--text);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 4px;
+}
+.wheel-wrap.spinning .wheel-pointer { animation: nudge .14s ease-in-out infinite alternate; }
+@keyframes nudge { from { transform: translateX(-50%) rotate(-3deg); } to { transform: translateX(-50%) rotate(3deg); } }
