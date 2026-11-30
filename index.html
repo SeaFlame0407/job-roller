@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命運水晶 · FF14 隨機職業分配</title>
+  <meta name="description" content="FF14 副本隨機職業分配器：轉盤、翻牌、魔法陣召喚、阿彌陀籤四種抽籤玩法。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar"></header>
+  <main class="wrap">
+    <h1 class="page-title">今天，誰來當坦克？</h1>
+    <p class="page-sub">設定好每個人練好的職業，選一種方式抽出今晚的隊伍。</p>
+
+    <section class="mode-grid" aria-label="抽籤玩法">
+      <a class="mode-card" href="wheel.html" style="--tint:var(--vanilla-soft)">
+        <span class="glyph">🎡</span>
+        <span class="letter">A</span>
+        <h3>轉盤抽籤</h3>
+        <p>每人轉一次職業轉盤，停在哪就是哪。</p>
+      </a>
+      <a class="mode-card" href="cards.html" style="--tint:var(--pink-soft)">
+        <span class="glyph">🃏</span>
+        <span class="letter">B</span>
+        <h3>翻牌抽籤</h3>
+        <p>每人一張卡，逐張或一次翻開。</p>
+      </a>
+      <a class="mode-card" href="summon.html" style="--tint:var(--lavender-soft)">
+        <span class="glyph">🔮</span>
+        <span class="letter">C</span>
+        <h3>魔法陣召喚</h3>
+        <p>魔法陣轉動，召喚出你的職業。</p>
+      </a>
+      <a class="mode-card" href="ladder.html" style="--tint:var(--sage-soft)">
+        <span class="glyph">🪜</span>
+        <span class="letter">D</span>
+        <h3>阿彌陀籤</h3>
+        <p>選一條路線，沿著梯子走到終點。</p>
+      </a>
+    </section>
+
+    <section id="setup" class="panel" aria-label="玩家設定">
+      <div class="setup-head">
+        <div>
+          <h2 class="section-title">玩家設定</h2>
+          <p class="section-sub">勾選每位玩家練好的職業，會自動保存在這個瀏覽器。</p>
+        </div>
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="副本人數">
+            <button type="button" data-mode="4">4 人</button>
+            <button type="button" data-mode="8">8 人</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="uniqueJobs"> 職業不重複</label>
+        </div>
+      </div>
+      <div id="status" class="status-line" aria-live="polite"></div>
+      <div class="toolbar" style="margin-bottom:14px">
+        <button type="button" class="btn btn-soft btn-sm" id="addPlayer">＋ 新增玩家</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="allOn">全部全選</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="allOff">全部取消</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAll">重置</button>
+      </div>
+      <div id="players" class="players"></div>
+      <p class="rule-hint">4 人：坦克 1 · 治療 1 · DPS 2　／　8 人：坦克 2 · 治療 2 · 近戰 1 · 物理遠程 1 · 魔法遠程 1 · DPS 彈性 1</p>
+    </section>
+  </main>
+  <footer class="foot">職業圖示 © SQUARE ENIX CO., LTD. · 玩家自製工具，與官方無關</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/setup.js"></script>
+</body>
+</html>
