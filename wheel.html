@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轉盤抽籤 · 命運水晶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/wheel.css">
+</head>
+<body>
+  <header id="topbar"></header>
+  <main class="wrap">
+    <div class="play-head">
+      <h1 class="page-title">轉盤抽籤</h1>
+      <p class="summary"><span id="summary"></span><a href="index.html#setup">調整設定</a></p>
+    </div>
+
+    <div id="queue" class="queue"></div>
+
+    <section class="stage">
+      <div class="wheel-wrap">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <canvas id="wheel" aria-label="職業轉盤"></canvas>
+      </div>
+    </section>
+    <div id="banner" class="reveal-banner" aria-live="polite"><span class="who">按「開始抽籤」轉動命運之輪</span></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-magic" id="btnStart">開始抽籤</button>
+      <button type="button" class="btn btn-soft" id="btnAuto">自動抽完</button>
+      <button type="button" class="btn btn-soft" id="btnReroll">重新抽籤</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="btn btn-ghost" id="btnCopy">複製結果</button>
+      <a class="btn btn-ghost" href="index.html#setup">返回玩家設定</a>
+      <a class="btn btn-ghost" href="index.html">返回首頁</a>
+    </div>
+
+    <section id="result" class="panel result-panel" hidden></section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/wheel.js"></script>
+</body>
+</html>
