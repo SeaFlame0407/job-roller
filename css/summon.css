@@ -1,0 +1,41 @@
+.summon-stage { --sc: #c9a98a; padding: 20px 0 4px; }
+#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+.circle { position: relative; width: min(84vw, 420px); aspect-ratio: 1; }
+.circle::before { /* 白色圓盤 */
+  content: ''; position: absolute; inset: 3%; border-radius: 50%;
+  background: radial-gradient(circle, var(--surface) 0 55%, var(--card-warm) 100%);
+  box-shadow: var(--shadow); transition: box-shadow .4s;
+}
+.summon-stage.charging .circle::before { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sc) 18%, transparent), var(--shadow); }
+#sigil { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#sigil .ln { fill: none; stroke: var(--sc); stroke-width: 1.3; opacity: .75; transition: stroke .5s; }
+#sigil .ln.thin { stroke-width: .7; opacity: .45; }
+#sigil .rune { fill: var(--sc); opacity: .6; font-size: 14px; letter-spacing: 3px; font-family: 'Segoe UI Symbol', 'Noto Sans Runic', serif; transition: fill .5s; }
+.orbit { position: absolute; inset: 0; }
+.orb-icon {
+  position: absolute; width: var(--isz, 36px); height: var(--isz, 36px); margin: calc(var(--isz, 36px) / -2) 0 0 calc(var(--isz, 36px) / -2);
+  border-radius: 9px; transition: transform .15s, opacity .3s, filter .2s, box-shadow .15s; opacity: .9;
+  box-shadow: 0 2px 6px rgba(var(--ink), .15);
+}
+.orb-icon.hl { transform: scale(1.25); opacity: 1; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--rc); }
+.orb-icon.dim { opacity: .2; filter: grayscale(1); }
+.core {
+  position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; display: grid; place-items: center; text-align: center; z-index: 3; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.core-name { font-weight: 800; font-size: clamp(15px, 3.4vw, 20px); color: var(--text); padding: 0 10px; word-break: break-all; line-height: 1.25; }
+.summon-stage.charging .core-name { animation: breathe .5s ease-in-out infinite alternate; }
+@keyframes breathe { to { transform: scale(1.06); color: var(--sc); } }
+.core .summoned { display: flex; flex-direction: column; align-items: center; gap: 2px; animation: rise .45s ease-out; }
+@keyframes rise { from { transform: translateY(10px) scale(.85); opacity: 0; } }
+.core .summoned img { width: clamp(50px, 12vw, 72px); height: auto; border-radius: 14px; box-shadow: 0 4px 12px rgba(var(--ink), .18); }
+.core .summoned .jn { font-size: clamp(14px, 3vw, 17px); font-weight: 800; color: var(--text); }
+.core .summoned .sl { font-size: 11px; color: var(--text-2); font-weight: 700; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--sc) 22%, var(--surface)); }
+.shock { position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(1); border: 2px solid var(--sc); opacity: 0; pointer-events: none; z-index: 2; }
+.shock.go { animation: shock .6s ease-out; }
+@keyframes shock { 0% { opacity: .8; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.3); } }
+.flash { position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--sc) 30%, transparent), transparent 45%); }
+.flash.go { animation: flash .5s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
