@@ -63,6 +63,9 @@
         <button type="button" class="btn btn-ghost btn-sm" id="allOn">全部全選</button>
         <button type="button" class="btn btn-ghost btn-sm" id="allOff">全部取消</button>
         <button type="button" class="btn btn-ghost btn-sm" id="resetAll">重置</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="exportPlayers" title="把玩家名稱與職業存成檔案，分享給其他人">⬇ 匯出</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="importPlayers" title="讀取別人匯出的檔案：同名玩家覆蓋職業，其他玩家不變">⬆ 匯入</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
       <div id="players" class="players"></div>
       <p class="rule-hint">4 人：坦克 1 · 治療 1 · DPS 2　／　8 人：坦克 2 · 治療 2 · 近戰 1 · 物理遠程 1 · 魔法遠程 1 · DPS 彈性 1</p>
