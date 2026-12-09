@@ -157,6 +157,42 @@
     var muted = state.muted; state = store.defaults(); state.muted = muted; persist(true);
   });
 
+  // 匯出：下載 JSON 檔
+  $('#exportPlayers').addEventListener('click', function () {
+    var json = JSON.stringify(store.exportPlayers(state), null, 2);
+    var blob = new Blob([json], { type: 'application/json' });
+    var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ff14-玩家職業-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    ui.toast('已匯出 ' + state.players.length + ' 位玩家 ✔');
+  });
+
+  // 匯入：同名覆蓋、其他不動、新名稱新增
+  var fileEl = $('#importFile');
+  $('#importPlayers').addEventListener('click', function () { fileEl.value = ''; fileEl.click(); });
+  fileEl.addEventListener('change', function () {
+    var f = fileEl.files && fileEl.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var imported;
+      try { imported = store.parseImport(String(reader.result)); }
+      catch (e) { ui.toast('匯入失敗：' + e.message, 4000); return; }
+      var r = store.mergeImport(state, imported);
+      persist(true);
+      var msg = [];
+      if (r.updated.length) msg.push('覆蓋 ' + r.updated.length + ' 位');
+      if (r.added.length) msg.push('新增 ' + r.added.length + ' 位');
+      if (r.skipped.length) msg.push(r.skipped.length + ' 位因超過 ' + store.MAX_PLAYERS + ' 人上限未加入');
+      ui.toast('匯入完成：' + (msg.join('、') || '沒有變更'), 4000);
+    };
+    reader.onerror = function () { ui.toast('讀取檔案失敗', 4000); };
+    reader.readAsText(f, 'utf-8');
+  });
+
   render();
   updateStatus();
 })();
